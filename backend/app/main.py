@@ -1,8 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
-from app.api.v1 import auth
+from app.api.v1 import auth, collection, recognize
+from app.core.config import settings
 from app.db.session import engine
 
 app = FastAPI(
@@ -21,8 +23,17 @@ app.add_middleware(
 
 # Public endpoints: /register, /login, /refresh
 app.include_router(auth.router)
-# Versioned alias for the frontend (hidden from Swagger to avoid duplicates).
 app.include_router(auth.router, prefix="/api/v1/auth", include_in_schema=False)
+
+# Recognition and collection endpoints.
+app.include_router(recognize.router)
+app.include_router(recognize.router, prefix="/api/v1", include_in_schema=False)
+app.include_router(collection.router)
+app.include_router(collection.router, prefix="/api/v1", include_in_schema=False)
+
+# Uploaded images are served back to the frontend for bbox overlays.
+settings.UPLOAD_PATH.mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_PATH), name="uploads")
 
 
 @app.get("/health")

@@ -1,4 +1,9 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+
 
 class Settings(BaseSettings):
     # БД
@@ -17,10 +22,23 @@ class Settings(BaseSettings):
     # hCaptcha
     HCAPTCHA_SECRET_KEY: str = "0x0000000000000000000000000000000000000000"
 
+    # ИИ и загрузка файлов
+    YOLO_WEIGHTS: str = ""
+    UPLOAD_DIR: str = str(BASE_DIR / "uploads")
+
     # Автоматически собираем URL для подключения к БД
     @property
     def DATABASE_URL(self) -> str:
         return f"postgresql://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+
+    @property
+    def BASE_DIR(self) -> Path:
+        return BASE_DIR
+
+    @property
+    def UPLOAD_PATH(self) -> Path:
+        path = Path(self.UPLOAD_DIR)
+        return path if path.is_absolute() else BASE_DIR / path
 
     # Говорим Pydantic читать файл .env
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
