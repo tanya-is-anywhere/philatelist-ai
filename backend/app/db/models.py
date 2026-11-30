@@ -3,7 +3,18 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, Column, DateTime, ForeignKey, String, Uuid
+from sqlalchemy import (
+    Boolean,
+    Column,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    UniqueConstraint,
+    Uuid,
+    func,
+)
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
@@ -29,6 +40,11 @@ class User(Base):
         back_populates="user",
         cascade="all, delete-orphan",
     )
+    collections = relationship(
+        "Collection",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
 
 
 class RefreshSession(Base):
@@ -49,3 +65,56 @@ class RefreshSession(Base):
     revoked = Column(Boolean, nullable=False, default=False, server_default="false")
 
     user = relationship("User", back_populates="refresh_sessions")
+
+
+class Stamp(Base):
+    """A stamp in the shared catalogue."""
+
+    __tablename__ = "stamps"
+
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    name = Column(String(255), nullable=False, index=True)
+    price = Column(Numeric(12, 2), nullable=True)
+    country = Column(String(100), nullable=True)
+    year = Column(Integer, nullable=True)
+    url = Column(String(1024), nullable=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utcnow,
+        server_default=func.now(),
+    )
+
+    collections = relationship("Collection", back_populates="stamp")
+
+
+class Collection(Base):
+    """A stamp saved by a user into their personal collection."""
+
+    __tablename__ = "collections"
+    __table_args__ = (
+        UniqueConstraint("user_id", "stamp_id", name="uq_collections_user_stamp"),
+    )
+
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    stamp_id = Column(
+        Uuid(as_uuid=True),
+        ForeignKey("stamps.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    added_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utcnow,
+        server_default=func.now(),
+    )
+
+    user = relationship("User", back_populates="collections")
+    stamp = relationship("Stamp", back_populates="collections")
