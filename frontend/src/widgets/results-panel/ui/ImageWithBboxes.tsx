@@ -1,31 +1,48 @@
-import { type Stamp } from '../../../entities/stamp/model/types';
+import { useState } from 'react';
+import { type RecognizedStamp, bboxToPercentRect } from '../../../features/recognize';
 import styles from './ImageWithBboxes.module.css';
 
 interface ImageWithBboxesProps {
   imageUrl: string;
-  stamps: Stamp[];
+  stamps: RecognizedStamp[];
+  selected: number | null;
+  onSelect: (index: number) => void;
 }
 
-export const ImageWithBboxes = ({ imageUrl, stamps }: ImageWithBboxesProps) => {
+export const ImageWithBboxes = ({ imageUrl, stamps, selected, onSelect }: ImageWithBboxesProps) => {
+  const [naturalSize, setNaturalSize] = useState<{ width: number; height: number } | null>(null);
+
   return (
     <div className={styles.container}>
-      <img src={imageUrl} alt="Uploaded" className={styles.image} />
+      <img
+        src={imageUrl}
+        alt="Загруженное фото"
+        className={styles.image}
+        onLoad={(e) => {
+          const img = e.currentTarget;
+          setNaturalSize({ width: img.naturalWidth, height: img.naturalHeight });
+        }}
+      />
+      {stamps.map((stamp, index) => {
+        const rect = bboxToPercentRect(stamp, naturalSize);
+        if (!rect) return null;
 
-      {stamps.map((stamp, index) => (
-        <div
-          key={stamp.id}
-          className={styles.bbox}
-          style={{
-            // Предполагаем, что координаты в процентах от ширины/высоты картинки
-            left: `${stamp.bbox[0]}%`,
-            top: `${stamp.bbox[1]}%`,
-            width: `${stamp.bbox[2]}%`,
-            height: `${stamp.bbox[3]}%`,
-          }}
-        >
-          <span className={styles.bboxNumber}>{index + 1}</span>
-        </div>
-      ))}
+        return (
+          <button
+            key={index}
+            className={selected === index ? styles.bboxSelected : styles.bbox}
+            style={{
+              left: `${rect.left}%`,
+              top: `${rect.top}%`,
+              width: `${rect.width}%`,
+              height: `${rect.height}%`,
+            }}
+            onClick={() => onSelect(index)}
+          >
+            <span className={styles.bboxNumber}>{index + 1}</span>
+          </button>
+        );
+      })}
     </div>
   );
 };
