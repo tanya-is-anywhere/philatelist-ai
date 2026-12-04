@@ -12,20 +12,48 @@ export const UploadPage = () => {
   const { isLoading, error, recognize } = useRecognize();
   const navigate = useNavigate();
 
-  const handleRecognize = async () => {
-    if (!selectedFile) return;
+//   const handleRecognize = async () => {
+//     if (!selectedFile) return;
+//
+//     const result = await recognize(selectedFile);
+//
+//     if (result) {
+//       navigate('/results', {
+//         state: {
+//           stamps: result.stamps,
+//           imageUrl: `${API_ORIGIN}${result.image_url ?? ''}`,
+//         },
+//       });
+//     }
+//   };
+     const handleRecognize = async () => {
+       if (!selectedFile) return;
 
-    const result = await recognize(selectedFile);
+       const result = await recognize(selectedFile);
 
-    if (result) {
-      navigate('/results', {
-        state: {
-          stamps: result.stamps,
-          imageUrl: `${API_ORIGIN}${result.image_url ?? ''}`,
-        },
-      });
-    }
-  };
+       if (result) {
+         // TODO(TEMP): мок для проверки UI, удалить после подключения AI-модуля
+         const stamps = result.stamps.length > 0
+           ? result.stamps
+           : [{
+             bbox: [0, 0, 0, 0],
+             confidence: 0.9,
+             stamp_id: "000000000000",
+             name: 'Тестовая марка',
+             country: 'СССР',
+             year: 1975,
+             price: 350,
+           }];
+
+         navigate('/results', {
+           state: {
+             stamps,
+             imageUrl: `${API_ORIGIN}${result.image_url ?? ''}`,
+           },
+         });
+       }
+     };
+
 
   return (
     <div className={styles.container}>
