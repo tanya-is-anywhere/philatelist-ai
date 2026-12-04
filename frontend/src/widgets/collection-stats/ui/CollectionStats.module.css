@@ -1,0 +1,29 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 2px solid #E8A33D;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(232, 163, 61, 0.2);
+}
+
+.label {
+  font-size: 14px;
+  color: #4A4A55;
+}
+
+.value {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #E85D35;
+}

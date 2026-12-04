@@ -1,16 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
-import {
-  getCollection,
-  addToCollection,
-  removeFromCollection,
-  type CollectionItem,
-} from '../api/collectionApi';
+import { getCollection, addToCollection, type CollectionItem } from '../api/collectionApi';
 import { getErrorMessage } from '../../../shared/lib';
 
 /**
  * Хук коллекции: загрузка списка, добавление и удаление.
- * addItem/removeItem обновляют список по ответу сервера — без оптимистичных
- * догадок: формат записи (uuid, added_at) приходит только с бэкенда.
+ * addItem обновляет список по ответу сервера — без оптимистичных догадок:
+ * формат записи (uuid, added_at) приходит только с бэкенда.
  */
 export const useCollection = () => {
   const [items, setItems] = useState<CollectionItem[]>([]);
@@ -44,16 +39,10 @@ export const useCollection = () => {
     }
   }, []);
 
-  const removeItem = useCallback(async (collectionId: string): Promise<boolean> => {
-    try {
-      await removeFromCollection(collectionId);
-      setItems((prev) => prev.filter((item) => item.id !== collectionId));
-      return true;
-    } catch (err) {
-      setError(getErrorMessage(err));
-      return false;
-    }
+  /** Убирает запись из локального стейта после успешного DELETE */
+  const removeLocal = useCallback((collectionId: string) => {
+    setItems((prev) => prev.filter((item) => item.id !== collectionId));
   }, []);
 
-  return { items, isLoading, error, reload: load, addItem, removeItem };
+  return { items, isLoading, error, reload: load, addItem, removeLocal };
 };
