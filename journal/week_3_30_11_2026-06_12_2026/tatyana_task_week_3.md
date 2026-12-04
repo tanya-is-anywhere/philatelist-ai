@@ -10,13 +10,13 @@
 ---
 
 ### Список задач для отметки продвижения:
-- [ ] **Задача 1.** Утилиты форматирования: Заполнить shared/lib/formatPrice.ts и formatDate.ts (красивое отображение цен и дат).
-- [ ] **Задача 2.** Фича распознавания: Вынести логику запроса из UploadPage в features/recognize/api/recognizeApi.ts и создать хук useRecognize.ts.
-- [ ] **Задача 3.** Фича коллекции (API): Вынести логику в features/manage-collection/api/collectionApi.ts.
-- [ ] **Задача 4.** Фича коллекции (UI): Связать компонент AddToCollectionBtn.tsx с реальным API (добавление/удаление).
-- [ ] **Задача 5.** Виджет статистики: Написать widgets/collection-stats/ui/CollectionStats.tsx (подсчет суммы и количества).
-- [ ] **Задача 6.** Интеграция статистики: Внедрить виджет статистики на страницу /collection.
-- [ ] **Задача 7.** Отрисовка рамок (BBox): Доработать ImageWithBboxes.tsx для использования новых данных bbox_xywh с бэкенда.
+- [x] **Задача 1.** Утилиты форматирования: Заполнить shared/lib/formatPrice.ts и formatDate.ts (красивое отображение цен и дат).
+- [x] **Задача 2.** Фича распознавания: Вынести логику запроса из UploadPage в features/recognize/api/recognizeApi.ts и создать хук useRecognize.ts.
+- [x] **Задача 3.** Фича коллекции (API): Вынести логику в features/manage-collection/api/collectionApi.ts.
+- [x] **Задача 4.** Фича коллекции (UI): Связать компонент AddToCollectionBtn.tsx с реальным API (добавление/удаление).
+- [x] **Задача 5.** Виджет статистики: Написать widgets/collection-stats/ui/CollectionStats.tsx (подсчет суммы и количества).
+- [x] **Задача 6.** Интеграция статистики: Внедрить виджет статистики на страницу /collection.
+- [x] **Задача 7.** Отрисовка рамок (BBox): Доработать ImageWithBboxes.tsx для использования новых данных bbox_xywh с бэкенда.
 - [ ] **Задача 8.** Сброс пароля: Заполнить pages/auth/ui/ResetPasswordPage.tsx (форма запроса и логика).
 - [ ] **Задача 9.** Обработка токенов: Заполнить features/auth/model/useRefreshToken.ts (автоматическое обновление токена при 401 ошибке через интерсепторы).
 
