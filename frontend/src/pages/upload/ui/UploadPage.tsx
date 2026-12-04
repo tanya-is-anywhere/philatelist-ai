@@ -21,7 +21,7 @@ export const UploadPage = () => {
       navigate('/results', {
         state: {
           stamps: result.stamps,
-          imageUrl: `${API_ORIGIN}${result.image_url}`,
+          imageUrl: `${API_ORIGIN}${result.image_url ?? ''}`,
         },
       });
     }
