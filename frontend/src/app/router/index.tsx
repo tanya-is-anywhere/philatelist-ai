@@ -8,6 +8,7 @@ import { ProfilePage } from '../../pages/profile/ui/ProfilePage';
 import { SettingsPage } from '../../pages/settings/ui/SettingsPage';
 import { InstructionPage } from '../../pages/instructions/ui/InstructionPage';
 import { CollectionPage } from '../../pages/collection/ui/CollectionPage';
+import { ResetPasswordPage } from '../../pages/auth/ui/ResetPasswordPage';
 
 import { MainLayout } from '../../widgets/main-layout/ui/MainLayout';
 
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
     children: [
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
+      { path: 'reset-password', element: <ResetPasswordPage /> },
       { path: 'upload', element: <UploadPage /> },
       { path: 'results', element: <ResultsPage /> },
       { path: 'collection', element: <CollectionPage /> },

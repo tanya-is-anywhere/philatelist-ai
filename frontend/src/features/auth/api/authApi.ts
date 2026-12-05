@@ -35,4 +35,26 @@ export const authApi = {
     });
     return data;
   },
+
+  // Ротация пары: старый refresh отзывается, приходит новая пара токенов
+  refresh: async (refreshToken: string): Promise<TokenResponse> => {
+    const { data } = await axiosInstance.post<TokenResponse>('/api/v1/auth/refresh', {
+      refresh_token: refreshToken,
+    });
+    return data;
+  },
+
+  // TODO(CONFIRM): эндпоинты сброса пароля на бэкенде ещё не написаны.
+  // Контракт — типовой: запрос письма со ссылкой + подтверждение токеном.
+  requestPasswordReset: async (email: string): Promise<void> => {
+    await axiosInstance.post('/api/v1/auth/password-reset', { email });
+  },
+
+  resetPassword: async (token: string, newPassword: string): Promise<void> => {
+    await axiosInstance.post('/api/v1/auth/password-reset/confirm', {
+      token,
+      new_password: newPassword,
+    });
+  },
+
 };

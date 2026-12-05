@@ -6,8 +6,8 @@ interface UserState {
   user: User | null;
   accessToken: string | null;
   refreshToken: string | null;
-  // Основной метод после login/register: сохраняет пользователя и access-токен
-  setAuth: (user: User, token: string) => void;
+  // Основной метод после login/register: сохраняет пользователя и ПАРУ токенов
+  setAuth: (user: User, accessToken: string, refreshToken: string) => void;
   // Сохраняет пару токенов (нужна для useRefreshToken)
   setTokens: (accessToken: string, refreshToken: string) => void;
   // Алиас для мест, где меняются только данные пользователя
@@ -22,7 +22,8 @@ export const useAuthStore = create<UserState>()(
       user: null,
       accessToken: null,
       refreshToken: null,
-      setAuth: (user, token) => set({ user, accessToken: token }),
+      setAuth: (user, accessToken, refreshToken) =>
+        set({ user, accessToken, refreshToken }),
       setTokens: (accessToken, refreshToken) => set({ accessToken, refreshToken }),
       setUser: (user) => set({ user }),
       logout: () => set({ user: null, accessToken: null, refreshToken: null }),
