@@ -6,7 +6,6 @@ import styles from './ProfilePage.module.css';
 export const ProfilePage = () => {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
-  const clearAuth = useAuthStore((state) => state.clearAuth);
   const logout = useAuthStore((state) => state.logout);
 
   const handleLogout = () => {

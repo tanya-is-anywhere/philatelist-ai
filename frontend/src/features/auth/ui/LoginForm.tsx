@@ -29,7 +29,7 @@ export const LoginForm = () => {
       const user = { id: 'temp-id', email: email };
 
       // Передаём наш объект user, а не несуществующий data.user
-      setAuth(user, tokens.access_token);
+      setAuth(user, tokens.access_token, tokens.refresh_token);
 
       navigate('/upload');
     } catch (err: unknown) {

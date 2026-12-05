@@ -41,7 +41,7 @@ export const RegisterForm = () => {
 
       // 3. Сохраняем: id/email берём из ответа регистрации,
       //    access-токен — из ответа логина
-      setAuth({ id: user.id, email: user.email }, tokens.access_token);
+      setAuth({ id: user.id, email: user.email }, tokens.access_token, tokens.refresh_token);
 
       navigate('/instructions');
     } catch (err: unknown) {
