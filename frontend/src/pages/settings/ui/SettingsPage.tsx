@@ -34,6 +34,14 @@ export const SettingsPage = () => {
           </Button>
         </div>
 
+        {/* Переход на страницу для сброса пароля */}
+        <div className={styles.settingRow} style={{ borderBottom: 'none', marginBottom: '16px' }}>
+            <span>Безопасность</span>
+            <Button variant="secondary" onClick={() => navigate('/reset-password')}>
+              Сменить пароль
+            </Button>
+        </div>
+
         <p className={styles.comingSoon}>
           Дополнительные настройки (выбор моделей ИИ, смена валюты) появятся в следующем обновлении.
         </p>
