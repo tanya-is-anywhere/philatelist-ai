@@ -68,24 +68,17 @@ class RefreshSession(Base):
 
 
 class Stamp(Base):
-    """A stamp in the shared catalogue."""
-
+    """Postage stamp reference data."""
+    
     __tablename__ = "stamps"
 
     id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     name = Column(String(255), nullable=False, index=True)
-    price = Column(Numeric(12, 2), nullable=True)
     country = Column(String(100), nullable=True)
     year = Column(Integer, nullable=True)
-    url = Column(String(1024), nullable=True)
-    created_at = Column(
-        DateTime(timezone=True),
-        nullable=False,
-        default=_utcnow,
-        server_default=func.now(),
-    )
-
-    collections = relationship("Collection", back_populates="stamp")
+    price = Column(Float, nullable=True)
+    url = Column(Text, nullable=True)  # Ссылка на картинку
+    created_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
 
 
 class Collection(Base):
