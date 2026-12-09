@@ -74,7 +74,7 @@ class Stamp(Base):
 
     id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     name = Column(String(255), nullable=False, index=True)
-    price = Column(Numeric(12, 2), nullable=True)
+    price = Column(Numeric(12, 2), nullable=True, index=True)
     country = Column(String(100), nullable=True)
     year = Column(Integer, nullable=True)
     url = Column(String(1024), nullable=True)

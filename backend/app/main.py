@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
-from app.api.v1 import auth, collection, recognize
+from app.api.v1 import auth, collection, recognize, stamps
 from app.core.config import settings
 from app.db.session import engine
 
@@ -30,6 +30,10 @@ app.include_router(recognize.router)
 app.include_router(recognize.router, prefix="/api/v1", include_in_schema=False)
 app.include_router(collection.router)
 app.include_router(collection.router, prefix="/api/v1", include_in_schema=False)
+
+# Stamps API.
+app.include_router(stamps.router)
+app.include_router(stamps.router, prefix="/api/v1", include_in_schema=False)
 
 # Uploaded images are served back to the frontend for bbox overlays.
 settings.UPLOAD_PATH.mkdir(parents=True, exist_ok=True)
