@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider } from './providers/RouterProvider';
 import { QueryProvider } from './providers/QueryProvider';
-import { initTheme } from '../entities/user/model/themeStore';
+import { initTheme } from '../entities/user';
 import { axiosInstance } from '../shared/api';
 import { setupAuthInterceptors } from '../features/auth';
 import './styles/index.css';

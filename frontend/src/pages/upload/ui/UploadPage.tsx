@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Dropzone } from '../../../features/upload/ui/Dropzone';
+import { Dropzone } from '../../../features/upload';
 import { useRecognize } from '../../../features/recognize';
 import { Button } from '../../../shared/ui';
 import styles from './UploadPage.module.css';

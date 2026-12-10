@@ -1,6 +1,6 @@
 import { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
 import { authApi } from '../api/authApi';
-import { useAuthStore } from '../../../entities/user/model/store';
+import { useAuthStore } from '../../../entities/user';
 
 interface RetryConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;

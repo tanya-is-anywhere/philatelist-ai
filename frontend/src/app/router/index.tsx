@@ -10,7 +10,7 @@ import { InstructionPage } from '../../pages/instructions/ui/InstructionPage';
 import { CollectionPage } from '../../pages/collection/ui/CollectionPage';
 import { ResetPasswordPage } from '../../pages/auth/ui/ResetPasswordPage';
 
-import { MainLayout } from '../../widgets/main-layout/ui/MainLayout';
+import { MainLayout } from '../../widgets/main-layout';
 
 // Временные заглушки для страниц
 import { Button, Input } from '../../shared/ui';
