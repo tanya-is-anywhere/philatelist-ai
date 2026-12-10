@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { Input, Button } from '../../../shared/ui';
 import { authApi } from '../api/authApi';
-import { useAuthStore } from '../../../entities/user/model/store';
+import { useAuthStore } from '../../../entities/user';
 
 export const RegisterForm = () => {
   const [email, setEmail] = useState('');

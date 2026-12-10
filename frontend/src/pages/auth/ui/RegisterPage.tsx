@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import styles from './AuthPage.module.css';
-import { RegisterForm } from '../../../features/auth/ui/RegisterForm';
+import { RegisterForm } from '../../../features/auth';
 
 export const RegisterPage = () => {
   const navigate = useNavigate();

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { axiosInstance } from '../../../shared/api/axiosInstance';
-import { useAuthStore } from '../../../entities/user/model/store';
+import { useAuthStore } from '../../../entities/user';
 import { Button } from '../../../shared/ui';
 import styles from './LandingPage.module.css';
 

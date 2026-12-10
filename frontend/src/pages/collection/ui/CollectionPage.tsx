@@ -1,6 +1,6 @@
-import { StampCard } from '../../../entities/stamp/ui/StampCard';
+import { StampCard } from '../../../entities/stamp';
 import { useCollection, RemoveFromCollectionBtn } from '../../../features/manage-collection';
-import { CollectionStats } from '../../../widgets/collection-stats/ui/CollectionStats';
+import { CollectionStats } from '../../../widgets/collection-stats';
 import { Button } from '../../../shared/ui';
 import styles from './CollectionPage.module.css';
 

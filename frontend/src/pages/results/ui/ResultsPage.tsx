@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ResultsPanel } from '../../../widgets/results-panel/ui/ResultsPanel';
-import { SingleStampView } from '../../../widgets/results-panel/ui/SingleStampView';
+import { ResultsPanel } from '../../../widgets/results-panel';
+import { SingleStampView } from '../../../widgets/results-panel';
 import { Button } from '../../../shared/ui';
 import styles from './ResultsPage.module.css';
 

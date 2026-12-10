@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { authApi } from '../../../features/auth/api/authApi';
+import { authApi } from '../../../features/auth';
 import styles from './ResetPasswordPage.module.css';
 
 export const ResetPasswordPage = () => {

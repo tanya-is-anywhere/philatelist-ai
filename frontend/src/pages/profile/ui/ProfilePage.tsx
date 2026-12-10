@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../../../entities/user/model/store';
+import { useAuthStore } from '../../../entities/user';
 import { Button } from '../../../shared/ui';
 import styles from './ProfilePage.module.css';
 
