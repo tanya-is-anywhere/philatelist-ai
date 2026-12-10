@@ -1,19 +1,116 @@
+/* ============================================================
+   ПАЛИТРА ФИЛАТЕЛИСТ AI
+   Цветовые токены + текстуры.
+   Прозрачность брендовых/акцентных оттенков задаётся на месте
+   использования через color-mix(), а не отдельными rgba.
+   ============================================================ */
+
 :root {
-  --bg-color: #FAFAF7;
-  --text-color: #1A1A1F;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --header-bg: rgba(255, 255, 255, 0.75);
+  /* --- Поверхности --- */
+  --bg: #FAFAF7;                                 /* базовый фон (виден под текстурой и при её отсутствии) */
+  --surface: rgba(255, 255, 255, 0.85);          /* карточки, панели, крупные блоки */
+  --surface-header: rgba(255, 255, 255, 0.75);   /* подложка шапки */
+  --surface-input: #FFFFFF;                      /* поля ввода */
+  --surface-elevated: #FFFFFF;                   /* модалки, всплывающие слои */
+
+  /* --- Текст --- */
+  --text: #1A1A1F;                               /* основной текст */
+  --text-secondary: #4A4A55;                     /* подзаголовки, подписи, неакцентный текст */
+  --text-muted: #9A9AA5;                         /* второстепенное: плейсхолдеры, счётчики, даты */
+  --on-brand: #1A1A1F;                           /* текст НА брендовом фоне (плоские кнопки) */
+  --on-texture: #1A1A1F;                         /* текст на текстуре кнопки (hover/active) */
+  --text-inverse: #FFFFFF;                       /* текст на тёмных поверхностях */
+
+  /* --- Бренд --- */
+  --brand: #E85D35;                              /* основной оранжевый */
+  --brand-bright: #F54021;                       /* логотип, крупный заголовок лендинга */
+  --brand-hover: #904D30;                        /* hover плоских кнопок (светлая тема: темнеет);
+                                                    в AuthPage встречается и как фон кнопки — сверить при вёрстке */
+  --brand-muted: #CC9F92;                        /* приглушённый бренд: disabled, слабый акцент */
+  --accent: #E8A33D;                             /* вторичный акцент (жёлто-оранжевый) */
+  --accent-hover: #D6932F;                       /* hover акцента */
+
+  /* --- Кнопка (текстурная, по макетам состояний) --- */
+  --btn-base: #904D30;                           /* фон в обычном состоянии */
+  --btn-shadow: 0 15px 5px 0 rgba(0, 0, 0, 0.25);           /* обычное: drop shadow X0 Y15 Blur5 Spread0 #000 25% */
+  --btn-shadow-inner: inset 0 15px 4px 0 rgba(0, 0, 0, 0.2); /* нажатие: inner shadow X0 Y15 Blur4 Spread0 #000 20% */
+
+  /* --- Статусы --- */
+  --error: #E05A4E;
+  --success: #4C9A6A;
+
+  /* --- Границы --- */
+  --border: #D9CFC2;                             /* обычные разделители, рамки карточек */
+  --input-border: #B88366;                       /* рамки полей ввода */
+  --input-border-hover: #904D30;                 /* рамки полей при фокусе/hover */
+
+  /* --- Тени и оверлеи --- */
+  --shadow: rgba(0, 0, 0, 0.15);                 /* обычные тени */
+  --shadow-brand: rgba(138, 51, 36, 0.5);        /* цветная тень из макета (Blur 33, Spread 8) */
+  --overlay: rgba(26, 26, 31, 0.7);              /* затемнение под модалкой */
+
+  /* --- Текстуры: СВЕТЛАЯ ТЕМА --- */
+  --bg-texture: url('/src/assets/textures/lightTheme/paper.png');
+  --header-texture: url('/src/assets/textures/lightTheme/header.png');
+  --bg-landing-texture: url('/src/assets/textures/lightTheme/hero-bg.png');
+  --bg-button-texture: url('/src/assets/textures/lightTheme/button-texture.png');
 }
 
 [data-theme="dark"] {
-  --bg-color: #1A1A1F;
-  --text-color: #FAFAF7;
-  --card-bg: rgba(30, 30, 35, 0.85);
-  --header-bg: rgba(30, 30, 35, 0.75);
+  /* --- Поверхности --- */
+  --bg: #1A1A1F;
+  --surface: rgba(30, 30, 35, 0.85);
+  --surface-header: rgba(30, 30, 35, 0.75);
+  --surface-input: #232329;
+  --surface-elevated: #232329;
+
+  /* --- Текст --- */
+  --text: #FAFAF7;
+  --text-secondary: #C9C9D1;
+  --text-muted: #8A8A93;
+  --on-brand: #1A1A1F;                           /* бренд светлеет — тёмный текст остаётся читаемым */
+  --on-texture: #FAFAF7;                         /* тёмная текстура светлая — текст белый;
+                                                    TODO(CONFIRM): сверить с тёмным макетом кнопки */
+  --text-inverse: #1A1A1F;
+
+  /* --- Бренд --- */
+  --brand: #FF7A50;
+  --brand-bright: #FF6B3D;
+  --brand-hover: #FF9470;                        /* на тёмном hover светлеет, а не темнеет */
+  --brand-muted: #A65A42;
+  --accent: #F0B357;
+  --accent-hover: #F5C265;
+
+  /* --- Кнопка (текстурная) --- */
+  --btn-base: #7A3F26;                           /* TODO(CONFIRM): тёмный аналог #904D30 — сверить с макетом */
+  --btn-shadow: 0 15px 5px 0 rgba(0, 0, 0, 0.45);           /* в тёмной тени глубже */
+  --btn-shadow-inner: inset 0 15px 4px 0 rgba(0, 0, 0, 0.35);
+
+  /* --- Статусы --- */
+  --error: #FF7B70;
+  --success: #6FC08B;
+
+  /* --- Границы --- */
+  --border: #3A3A42;
+  --input-border: #FF7A50;
+  --input-border-hover: #FF9A75;
+
+  /* --- Тени и оверлеи --- */
+  --shadow: rgba(0, 0, 0, 0.4);
+  --shadow-brand: rgba(0, 0, 0, 0.55);           /* в тёмной — глубокая нейтральная тень */
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  /* --- Текстуры: ТЁМНАЯ ТЕМА --- */
+  --bg-texture: url('/src/assets/textures/darkTheme/dark-paper.png');
+  --header-texture: url('/src/assets/textures/darkTheme/dark-header.png');
+  --bg-landing-texture: url('/src/assets/textures/darkTheme/dark-hero-bg.png');
+  --bg-button-texture: url('/src/assets/textures/darkTheme/dark-button-texture.png');
 }
 
 body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  color: var(--text);
+  /* фон: сначала цвет (фолбэк на время загрузки текстуры), поверх — текстура */
+  background: var(--bg-texture) center / cover no-repeat fixed,
+              var(--bg);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
