@@ -20,8 +20,9 @@ from app.db.session import engine, SessionLocal
 def main() -> None:
     # Parse all stamp files from the expected directories
     # Based on the task description, Igor's files are in rusMarki and EnglMarki
-    base_dir = Path("C:/Users/Trey/philatelist-ai/philatelist-ai/backend/rusMarki")
-    engl_dir = Path(".") / "EnglMarki"
+    # Use relative path resolution: parents[2] / "rusMarki" from the project root
+    base_dir = Path.cwd().resolve().parents[2] / "rusMarki"
+    engl_dir = Path.cwd().resolve().parents[2] / "EnglMarki"
 
     all_stamps: list[dict] = []
 
@@ -32,12 +33,12 @@ def main() -> None:
 
     if not all_stamps:
         print("No stamp files found. Check the directory paths.")
-        print(parse_directory(base_dir))
         return
 
     # Prepare plain dicts for bulk insert (bulk_insert_mappings expects mappings)
+    # Convert price to float as the DB column is Numeric
     rows = [
-        {"name": s["name"], "price": s["price"], "url": s.get("url")}
+        {"name": s["name"], "price": float(s["price"]), "url": s.get("url")}
         for s in all_stamps
         if s.get("name") and s.get("price")
     ]
@@ -59,6 +60,6 @@ def main() -> None:
     finally:
         db.close()
 
+
 if __name__ == "__main__":
-    import sys
     main()
