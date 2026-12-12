@@ -6,24 +6,24 @@
 }
 
 .card {
-  background-color: rgba(255, 255, 255, 0.85);
-  border: 2px solid #E8A33D;
+  background-color: var(--surface);
+  border: 2px solid var(--accent);
   border-radius: 16px;
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  box-shadow: 0 4px 12px rgba(232, 163, 61, 0.2);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .label {
   font-size: 14px;
-  color: #4A4A55;
+  color: var(--text-secondary);
 }
 
 .value {
   font-family: 'Inter', sans-serif;
   font-size: 24px;
   font-weight: 800;
-  color: #E85D35;
+  color: var(--brand);
 }

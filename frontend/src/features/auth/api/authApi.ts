@@ -1,4 +1,3 @@
-import { type User } from '../../../entities/user';
 import { axiosInstance } from '../../../shared/api/axiosInstance';
 
 // Типы ответов бэкенда (см. backend/app/db/schemas.py)

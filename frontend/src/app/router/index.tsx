@@ -12,9 +12,6 @@ import { ResetPasswordPage } from '../../pages/auth/ui/ResetPasswordPage';
 
 import { MainLayout } from '../../widgets/main-layout';
 
-// Временные заглушки для страниц
-import { Button, Input } from '../../shared/ui';
-
 export const router = createBrowserRouter([
   {
     // Лендинг БЕЗ шапки (отдельный маршрут)

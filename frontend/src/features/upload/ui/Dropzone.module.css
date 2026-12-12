@@ -1,9 +1,9 @@
 .dropzone {
-  border: 2px dashed #B88366;
+  border: 2px dashed var(--input-border);
   border-radius: 24px;
   padding: 40px;
   text-align: center;
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: var(--surface);
   cursor: pointer;
   transition: all 0.3s ease;
   min-height: 300px;
@@ -13,8 +13,8 @@
 }
 
 .dropzone:hover, .active {
-  border-color: #E8A33D;
-  background-color: rgba(232, 163, 61, 0.05);
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 .disabled {
@@ -32,13 +32,13 @@
   font-family: 'Inter', sans-serif;
   font-size: 24px;
   font-weight: 600;
-  color: #1A1A1F;
+  color: var(--text);
   margin-bottom: 8px;
 }
 
 .subtitle {
   font-size: 16px;
-  color: #4A4A55;
+  color: var(--text-secondary);
 }
 
 .previewContainer {
@@ -54,10 +54,10 @@
   border-radius: 12px;
   object-fit: contain;
   margin-bottom: 16px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px var(--shadow);
 }
 
 .previewText {
   font-size: 16px;
-  color: #4A4A55;
+  color: var(--text-secondary);
 }

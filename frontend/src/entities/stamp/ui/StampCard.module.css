@@ -1,6 +1,6 @@
 .card {
-  background-color: rgba(255, 255, 255, 0.7);
-  border: 1px solid #D9CFC2;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 16px;
   display: flex;
@@ -10,8 +10,8 @@
 }
 
 .card:hover {
-  background-color: #fff;
-  box-shadow: 0 4px 12px rgba(138, 51, 36, 0.1);
+  background-color: var(--surface);
+  box-shadow: 0 4px 12px var(--shadow-brand);
   transform: translateY(-2px);
 }
 
@@ -22,7 +22,7 @@
 }
 
 .number {
-  background-color: #B88366;
+  background-color: var(--input-border);
   color: white;
   width: 24px;
   height: 24px;
@@ -38,20 +38,20 @@
   font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 600;
-  color: #1A1A1F;
+  color: var(--text);
   margin: 0;
 }
 
 .details {
   font-size: 14px;
-  color: #4A4A55;
+  color: var(--text-secondary);
 }
 
 .price {
   font-family: 'Inter', sans-serif;
   font-size: 20px;
   font-weight: 800;
-  color: #E85D35;
+  color: var(--brand);
   margin-top: auto;
 }
 .action {

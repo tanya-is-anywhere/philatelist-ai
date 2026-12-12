@@ -9,6 +9,6 @@
   font-family: 'Inter', sans-serif;
   font-weight: 800;
   font-size: 32px;
-  color: #1A1A1F;
+  color: var(--text);
   margin-bottom: 32px;
 }

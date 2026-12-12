@@ -1,11 +1,9 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../shared/ui';
 import styles from './SettingsPage.module.css';
 import { useThemeStore } from '../../../entities/user';
 
 export const SettingsPage = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
   const navigate = useNavigate();
   const { theme, toggleTheme } = useThemeStore();
 
