@@ -76,8 +76,8 @@
   --text-inverse: #1A1A1F;
 
   /* --- Бренд --- */
-  --brand: #FF7A50;
-  --brand-bright: #FF6B3D;
+  --brand: rgba(255, 255, 255, 0.75);
+  --brand-bright: rgba(255, 255, 255, 0.85);
   --brand-hover: #FF9470;                        /* на тёмном hover светлеет, а не темнеет */
   --brand-muted: #A65A42;
   --accent: #F0B357;
@@ -108,7 +108,7 @@
   --bg-landing-texture: url('../../assets/textures/darkTheme/dark-hero-bg.png');
   --bg-button-texture: url('../../assets/textures/darkTheme/dark-button-texture.png');
 
-  --logo-color: #1A1A1F;
+  --logo-color: #FFFFFF;
 }
 
 body {
