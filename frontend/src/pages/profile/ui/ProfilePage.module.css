@@ -7,10 +7,10 @@
 }
 
 .card {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: var(--surface);
   border-radius: 33px;
   padding: 40px;
-  box-shadow: 0px 0px 33px 8px rgba(138, 51, 36, 0.15);
+  box-shadow: 0px 0px 33px 8px var(--shadow-brand);
   backdrop-filter: blur(12px);
   display: flex;
   flex-direction: column;
@@ -22,8 +22,8 @@
 .avatar {
   width: 80px;
   height: 80px;
-  background-color: #B88366;
-  color: #fff;
+  background-color: var(--input-border);
+  color: var(--text-inverse);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -38,24 +38,24 @@
   font-family: 'Inter', sans-serif;
   font-weight: 800;
   font-size: 28px;
-  color: #1A1A1F;
+  color: var(--text);
   margin-bottom: 8px;
 }
 
 .email {
   font-size: 16px;
-  color: #4A4A55;
+  color: var(--text-secondary);
   margin-bottom: 24px;
 }
 
 .infoBlock {
   width: 100%;
-  background-color: rgba(184, 131, 102, 0.1);
+  background-color: color-mix(in srgb, var(--input-border) 10%, transparent);
   padding: 16px;
   border-radius: 16px;
   margin-bottom: 24px;
   font-size: 16px;
-  color: #1A1A1F;
+  color: var(--text);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -63,10 +63,10 @@
 
 .logoutBtn {
   width: 100%;
-  border-color: #E05A4E !important;
-  color: #E05A4E !important;
+  border-color: var(--error) !important;
+  color: var(--error) !important;
 }
 
 .logoutBtn:hover {
-  background-color: rgba(224, 90, 78, 0.1) !important;
+  background-color: color-mix(in srgb, var(--error) 10%, transparent) !important;
 }

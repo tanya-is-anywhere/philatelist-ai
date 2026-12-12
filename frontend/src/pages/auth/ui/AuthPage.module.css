@@ -22,13 +22,13 @@
   background-image: url('/src/shared/assets/images/button-texture.png');
   background-size: cover;
   background-position: center;
-  background-color: rgba(255, 255, 255, 0.5); /* Прозрачность 50% */
+  background-color: var(--surface); /* Прозрачность 50% */
   background-blend-mode: overlay;
 
   border-radius: 33px; /* Из скриншота Corner radius: 33 */
 
-  /* Тень из скриншота: X:0, Y:0, Blur:33, Spread:8, Color: #8A3324 (50%) */
-  box-shadow: 0px 0px 33px 8px rgba(138, 51, 36, 0.5);
+  /* Тень из скриншота: X:0, Y:0, Blur:33, Spread:8, цвет: токен --shadow-brand */
+  box-shadow: 0px 0px 33px 8px var(--shadow-brand);
 }
 
 .title {
@@ -36,7 +36,7 @@
   font-weight: 800; /* Bold */
   font-style: italic; /* Italic */
   font-size: 36px;
-  color: #000000;
+  color: var(--text);
   text-align: center;
   margin-bottom: 32px;
 }
@@ -55,13 +55,13 @@
   width: 100%;
   margin-top: auto; /* Прижимаем кнопку к низу карточки */
 
-  background-color: #904D30 !important;
-  color: #FFFFFF !important;
+  background-color: var(--btn-base) !important;
+  color: var(--text-inverse) !important;
   font-size: 20px !important; /* Чуть больше, чем на главной, чтобы соответствовало масштабу формы */
   padding: 16px 48px !important;
   border-radius: 40px !important;
   border: none !important;
-  box-shadow: 0px 15px 5px 0px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: var(--btn-shadow) !important;
   transition: all 0.2s ease-in-out;
   cursor: pointer;
 }
@@ -82,8 +82,8 @@
 /* При наведении */
 .submitButton:hover {
   background-color: transparent !important;
-  color: #000000 !important;
-  box-shadow: 0px 18px 8px 0px rgba(0, 0, 0, 0.3) !important;
+  color: var(--on-texture) !important;
+  box-shadow: var(--btn-shadow) !important;
 }
 
 .submitButton:hover::before {
@@ -92,10 +92,10 @@
 
 /* При нажатии */
 .submitButton:active {
-  color: #000000 !important;
+  color: var(--on-texture) !important;
   font-weight: 800 !important;
   transform: translateY(4px);
-  box-shadow: inset 0px 15px 4px 0px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: var(--btn-shadow-inner) !important;
 }
 
 .submitButton:active::before {
@@ -106,30 +106,30 @@
   margin-top: 24px;
   text-align: center;
   font-size: 16px;
-  color: #1A1A1F;
+  color: var(--text);
   font-family: 'Inter', sans-serif;
 }
 
 .links span {
-  color: #E85D35; /* Оранжевый акцент */
+  color: var(--brand); /* Оранжевый акцент */
   cursor: pointer;
   text-decoration: underline;
 }
 
 /* Класс для поля Логин */
 .inputLogin {
-  background-color: #B88366 !important;
+  background-color: var(--input-border) !important;
 }
 
 /* Класс для поля Пароль */
 .inputPassword {
-  background-color: #CC9F92 !important;
+  background-color: var(--brand-muted) !important;
 }
 
 .subtitle {
   font-family: 'Inter', sans-serif;
   font-size: 16px;
-  color: #1A1A1F;
+  color: var(--text);
   text-align: center;
   margin-bottom: 24px;
 }

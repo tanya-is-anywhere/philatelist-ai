@@ -11,14 +11,14 @@
   font-family: 'Inter', sans-serif;
   font-weight: 800;
   font-size: 32px;
-  color: #1A1A1F;
+  color: var(--text);
   margin-bottom: 12px;
   text-align: center;
 }
 
 .subheading {
   font-size: 18px;
-  color: #4A4A55;
+  color: var(--text-secondary);
   margin-bottom: 40px;
   text-align: center;
 }

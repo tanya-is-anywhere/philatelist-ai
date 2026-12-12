@@ -50,10 +50,12 @@
   --overlay: rgba(26, 26, 31, 0.7);              /* затемнение под модалкой */
 
   /* --- Текстуры: СВЕТЛАЯ ТЕМА --- */
-  --bg-texture: url('/src/assets/textures/lightTheme/paper.png');
-  --header-texture: url('/src/assets/textures/lightTheme/header.png');
-  --bg-landing-texture: url('/src/assets/textures/lightTheme/hero-bg.png');
-  --bg-button-texture: url('/src/assets/textures/lightTheme/button-texture.png');
+  --bg-texture: url('../../assets/textures/lightTheme/paper.png');
+  --header-texture: url('../../assets/textures/lightTheme/header.png');
+  --bg-landing-texture: url('../../assets/textures/lightTheme/hero-bg.png');
+  --bg-button-texture: url('../../assets/textures/lightTheme/button-texture.png');
+
+  --logo-color: #F54021;
 }
 
 [data-theme="dark"] {
@@ -101,10 +103,12 @@
   --overlay: rgba(0, 0, 0, 0.6);
 
   /* --- Текстуры: ТЁМНАЯ ТЕМА --- */
-  --bg-texture: url('/src/assets/textures/darkTheme/dark-paper.png');
-  --header-texture: url('/src/assets/textures/darkTheme/dark-header.png');
-  --bg-landing-texture: url('/src/assets/textures/darkTheme/dark-hero-bg.png');
-  --bg-button-texture: url('/src/assets/textures/darkTheme/dark-button-texture.png');
+  --bg-texture: url('../../assets/textures/darkTheme/dark-paper.png');
+  --header-texture: url('../../assets/textures/darkTheme/dark-header.png');
+  --bg-landing-texture: url('../../assets/textures/darkTheme/dark-hero-bg.png');
+  --bg-button-texture: url('../../assets/textures/darkTheme/dark-button-texture.png');
+
+  --logo-color: #1A1A1F;
 }
 
 body {

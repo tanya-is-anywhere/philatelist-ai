@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-color: rgba(26, 26, 31, 0.7);
+  background-color: var(--overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,13 +11,13 @@
 }
 
 .content {
-  background-color: #FAFAF7;
+  background-color: var(--surface-elevated);
   padding: 32px;
   border-radius: 24px;
   position: relative;
   max-width: 500px;
   width: 90%;
-  box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow);
   animation: slideUp 0.3s ease-out;
 }
 
@@ -29,12 +29,12 @@
   border: none;
   font-size: 24px;
   cursor: pointer;
-  color: #9A9AA5;
+  color: var(--text-muted);
   transition: color 0.2s;
 }
 
 .closeBtn:hover {
-  color: #E85D35;
+  color: var(--brand);
 }
 
 @keyframes fadeIn {

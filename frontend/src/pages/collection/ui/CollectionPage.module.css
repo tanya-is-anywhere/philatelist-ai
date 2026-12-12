@@ -15,35 +15,35 @@
   font-family: 'Inter', sans-serif;
   font-weight: 800;
   font-size: 32px;
-  color: #1A1A1F;
+  color: var(--text);
   margin-bottom: 8px;
 }
 
 .subheading {
   font-size: 16px;
-  color: #4A4A55;
+  color: var(--text-secondary);
 }
 
 .totalBox {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: var(--surface);
   padding: 16px 24px;
   border-radius: 16px;
-  border: 2px solid #E8A33D;
+  border: 2px solid var(--accent);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  box-shadow: 0 4px 12px rgba(232, 163, 61, 0.2);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .totalBox span {
   font-size: 14px;
-  color: #4A4A55;
+  color: var(--text-secondary);
 }
 
 .totalBox strong {
   font-family: 'Inter', sans-serif;
   font-size: 28px;
-  color: #E85D35;
+  color: var(--brand);
   font-weight: 800;
 }
 

@@ -19,22 +19,22 @@
 
 /* Основная кнопка (янтарная/осенняя) */
 .primary {
-  background-color: #E8A33D;
-  color: #1A1A1F;
+  background-color: var(--accent);
+  color: var(--on-brand);
 }
 .primary:hover:not(:disabled) {
-  background-color: #d69335;
+  background-color: var(--accent-hover);
   transform: translateY(-1px);
 }
 
 /* Второстепенная (прозрачная с рамкой) */
 .secondary {
   background-color: transparent;
-  color: #E8A33D;
-  border: 2px solid #E8A33D;
+  color: var(--accent);
+  border: 2px solid var(--accent);
 }
 .secondary:hover:not(:disabled) {
-  background-color: rgba(232, 163, 61, 0.1);
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 /* Спиннер внутри кнопки */
