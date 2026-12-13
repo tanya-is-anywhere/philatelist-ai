@@ -1,22 +1,13 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
-
-from fastapi import APIRouter, Depends, HTTPException, status
-from jwt import PyJWTError
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, Request, Response, status
 from sqlalchemy.orm import Session
 
-from app.core.security import (
-    create_access_token,
-    create_refresh_token,
-    decode_token,
-    get_password_hash,
-    hash_token,
-    verify_password,
-)
-from app.db.models import RefreshSession, User
+from app.core.config import settings
+from app.core.csrf import generate_csrf_token, set_csrf_cookie
+from app.db.models import User
 from app.db.schemas import (
+    CsrfTokenResponse,
     RefreshRequest,
     TokenResponse,
     UserCreate,
@@ -24,30 +15,9 @@ from app.db.schemas import (
     UserResponse,
 )
 from app.db.session import get_db
-from app.services.captcha_service import verify_captcha
+from app.services import auth_service
 
 router = APIRouter(tags=["auth"])
-
-
-def _as_utc(value: datetime) -> datetime:
-    """Make a datetime timezone-aware (SQLite/older drivers may return naive values)."""
-    return value if value.tzinfo is not None else value.replace(tzinfo=timezone.utc)
-
-
-def _issue_tokens(db: Session, user: User) -> TokenResponse:
-    access_token = create_access_token(str(user.email))
-    refresh_token = create_refresh_token(str(user.email))
-    claims = decode_token(refresh_token)
-
-    session = RefreshSession(
-        user_id=user.id,
-        token_hash=hash_token(refresh_token),
-        expires_at=datetime.fromtimestamp(claims["exp"], tz=timezone.utc),
-    )
-    db.add(session)
-    db.commit()
-
-    return TokenResponse(access_token=access_token, refresh_token=refresh_token)
 
 
 @router.post(
@@ -56,88 +26,34 @@ def _issue_tokens(db: Session, user: User) -> TokenResponse:
     status_code=status.HTTP_201_CREATED,
 )
 def register(payload: UserCreate, db: Session = Depends(get_db)) -> User:
-    email = str(payload.email).lower()
-
-    existing = db.scalar(select(User).where(User.email == email))
-    if existing is not None:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="User with this email already exists",
-        )
-
-    user = User(
-        email=email,
-        hashed_password=get_password_hash(payload.password),
-    )
-    db.add(user)
-    db.commit()
-    db.refresh(user)
-    return user
+    """Create a user account."""
+    return auth_service.register_user(db, payload)
 
 
 @router.post("/login", response_model=TokenResponse)
-async def login(payload: UserLogin, db: Session = Depends(get_db)) -> TokenResponse:
-    if not await verify_captcha(payload.captcha_token or ""):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Captcha verification failed",
-        )
-
-    email = str(payload.email).lower()
-    user = db.scalar(select(User).where(User.email == email))
-
-    if (
-        user is None
-        or not user.is_active
-        or not verify_password(payload.password, user.hashed_password)
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password",
-        )
-
-    return _issue_tokens(db, user)
+async def login(
+    payload: UserLogin,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> TokenResponse:
+    """Verify captcha and credentials, then return an access/refresh pair."""
+    remote_ip = request.client.host if request.client else None
+    user = await auth_service.authenticate_user(db, payload, remote_ip=remote_ip)
+    return auth_service.create_token_pair(db, user)
 
 
 @router.post("/refresh", response_model=TokenResponse)
 def refresh(payload: RefreshRequest, db: Session = Depends(get_db)) -> TokenResponse:
-    try:
-        claims = decode_token(payload.refresh_token)
-    except PyJWTError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid refresh token",
-        )
+    """Rotate a refresh token and return a new pair."""
+    return auth_service.rotate_refresh_token(db, payload.refresh_token)
 
-    if claims.get("type") != "refresh":
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid refresh token",
-        )
 
-    token_hash = hash_token(payload.refresh_token)
-    session = db.scalar(
-        select(RefreshSession).where(RefreshSession.token_hash == token_hash)
+@router.get("/csrf", response_model=CsrfTokenResponse)
+def issue_csrf_token(response: Response) -> CsrfTokenResponse:
+    """Issue a CSRF cookie/token pair for cookie-based clients."""
+    token = generate_csrf_token()
+    set_csrf_cookie(response, token)
+    return CsrfTokenResponse(
+        csrf_token=token,
+        header_name=settings.CSRF_HEADER_NAME,
     )
-    if (
-        session is None
-        or session.revoked
-        or _as_utc(session.expires_at) <= datetime.now(timezone.utc)
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Refresh session is expired or revoked",
-        )
-
-    user = db.get(User, session.user_id)
-    if user is None or not user.is_active:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="User is not active",
-        )
-
-    # Rotate the refresh token: invalidate the old session and issue a new pair.
-    session.revoked = True
-    db.commit()
-
-    return _issue_tokens(db, user)

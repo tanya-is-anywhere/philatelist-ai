@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.core.exceptions import ConflictError, NotFoundError
+from app.core.exceptions import ConflictError, NotFoundError
 from app.db.models import Collection, Stamp, User
 from app.db.schemas import CollectionCreate, CollectionResponse
 from app.db.session import get_db
@@ -23,10 +25,7 @@ def add_to_collection(
     """Save a catalogue stamp into the current user's collection."""
     stamp = db.get(Stamp, payload.stamp_id)
     if stamp is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Stamp not found",
-        )
+        raise NotFoundError("Stamp not found")
 
     existing = db.scalar(
         select(Collection).where(
@@ -35,10 +34,7 @@ def add_to_collection(
         )
     )
     if existing is not None:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Stamp is already in your collection",
-        )
+        raise ConflictError("Stamp is already in your collection")
 
     item = Collection(user_id=current_user.id, stamp_id=payload.stamp_id)
     db.add(item)
@@ -76,10 +72,7 @@ def delete_from_collection(
         )
     )
     if item is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Collection item not found",
-        )
+        raise NotFoundError("Collection item not found")
 
     db.delete(item)
     db.commit()

@@ -3,8 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
-from app.api.v1 import auth, collection, recognize
+from app.api.v1 import auth, collection, recognize, stamps, users
 from app.core.config import settings
+from app.core.csrf import CSRFMiddleware
+from app.core.exceptions import register_exception_handlers
 from app.db.session import engine
 
 app = FastAPI(
@@ -13,17 +15,28 @@ app = FastAPI(
     version="1.0.0",
 )
 
+register_exception_handlers(app)
+
+# Middleware order: the last one added runs first. CSRF is inner, CORS is outer,
+# so CSRF rejections still receive CORS headers for the SPA.
+app.add_middleware(CSRFMiddleware)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Public endpoints: /register, /login, /refresh
+# Public endpoints: /register, /login, /refresh, /csrf
 app.include_router(auth.router)
 app.include_router(auth.router, prefix="/api/v1/auth", include_in_schema=False)
+
+# Profile and catalogue endpoints.
+app.include_router(users.router)
+app.include_router(users.router, prefix="/api/v1", include_in_schema=False)
+app.include_router(stamps.router)
+app.include_router(stamps.router, prefix="/api/v1", include_in_schema=False)
 
 # Recognition and collection endpoints.
 app.include_router(recognize.router)
