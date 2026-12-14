@@ -79,6 +79,22 @@ class StampSummary(BaseModel):
     url: str | None = None
 
 
+class StampListResponse(BaseModel):
+    """One page of the stamp catalogue."""
+
+    items: list[StampSummary]
+    total: int
+    limit: int
+    offset: int
+
+
+class CsrfTokenResponse(BaseModel):
+    """Double-submit CSRF token handed to the browser."""
+
+    csrf_token: str
+    header_name: str
+
+
 class CollectionCreate(BaseModel):
     """Payload for POST /collection."""
 

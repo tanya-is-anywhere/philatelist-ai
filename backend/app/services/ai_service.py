@@ -1,12 +1,66 @@
-"""Application service that bridges uploads with the AI detector."""
+"""Application service that bridges uploads with the AI detector.
+
+The detector from the AI team may return plain YOLO boxes or an extended JSON
+payload with catalogue metadata (``name``, ``price``, ``country``, ``year``,
+``stamp_id``).  This module normalises both shapes into
+:class:`~app.db.schemas.RecognizedStamp` objects, so the API never exposes raw
+detector output.
+"""
 
 from __future__ import annotations
 
 import asyncio
+import math
+import re
 import uuid
+from typing import Any
 
 from app.ai.detector import detect_stamps
 from app.db.schemas import RecognizedStamp
+
+_PAYLOAD_KEYS = ("stamps", "detections", "results", "items")
+_BBOX_KEYS = ("bbox", "box", "xyxy")
+_YEAR_RE = re.compile(r"(1[6-9]\d{2}|20\d{2}|21\d{2})")
+_PRICE_RE = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def _extract_items(raw: Any) -> list[dict[str, Any]]:
+    """Unwrap the various envelopes the detector may use."""
+    if raw is None:
+        return []
+    if isinstance(raw, dict):
+        for key in _PAYLOAD_KEYS:
+            value = raw.get(key)
+            if isinstance(value, list):
+                return [item for item in value if isinstance(item, dict)]
+        if any(key in raw for key in _BBOX_KEYS):
+            return [raw]
+        return []
+    if isinstance(raw, (list, tuple)):
+        return [item for item in raw if isinstance(item, dict)]
+    return []
+
+
+def _extract_bbox(item: dict[str, Any]) -> list[float] | None:
+    raw = next((item[key] for key in _BBOX_KEYS if item.get(key) is not None), None)
+    if isinstance(raw, dict):
+        raw = [
+            raw.get("x1", raw.get("x")),
+            raw.get("y1", raw.get("y")),
+            raw.get("x2"),
+            raw.get("y2"),
+        ]
+    if not isinstance(raw, (list, tuple)) or len(raw) != 4:
+        return None
+
+    try:
+        coords = [float(value) for value in raw]
+    except (TypeError, ValueError):
+        return None
+
+    if not all(math.isfinite(value) for value in coords):
+        return None
+    return coords
 
 
 def _xyxy_to_xywh(bbox: list[float]) -> list[float]:
@@ -25,37 +79,98 @@ def _parse_uuid(value: object) -> uuid.UUID | None:
     return None
 
 
-async def process_image(image_path: str) -> list[RecognizedStamp]:
-    """Run detection off the event loop and normalise its output."""
-    raw_detections = await asyncio.to_thread(detect_stamps, image_path)
+def _parse_confidence(value: object) -> float:
+    try:
+        confidence = float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return 0.0
+    if not math.isfinite(confidence):
+        return 0.0
+    return max(0.0, min(1.0, confidence))
 
+
+def _parse_price(value: object) -> float | None:
+    """Accept numbers or human-formatted strings like ``1 250,50 ₽``."""
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        price = float(value)
+        return price if math.isfinite(price) else None
+
+    text = str(value).strip().replace("\u00a0", " ").replace(" ", "")
+    text = text.replace(",", ".")
+    match = _PRICE_RE.search(text)
+    if match is None:
+        return None
+    try:
+        price = float(match.group())
+    except ValueError:
+        return None
+    return price if math.isfinite(price) else None
+
+
+def _parse_year(value: object) -> int | None:
+    """Accept ``1961``, ``"1961"`` or ``"1961 г."``."""
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        year = int(value)
+    else:
+        match = _YEAR_RE.search(str(value))
+        if match is None:
+            return None
+        year = int(match.group())
+
+    return year if 1800 <= year <= 2100 else None
+
+
+def _clean_text(value: object, max_length: int) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    return text[:max_length]
+
+
+def normalize_detections(raw: Any) -> list[RecognizedStamp]:
+    """Map detector output to API schemas, skipping malformed entries."""
     stamps: list[RecognizedStamp] = []
-    for item in raw_detections:
-        bbox = item.get("bbox") or item.get("box")
-        if not bbox or len(bbox) != 4:
+
+    for item in _extract_items(raw):
+        bbox = _extract_bbox(item)
+        if bbox is None:
             continue
 
-        try:
-            coords = [float(value) for value in bbox]
-        except (TypeError, ValueError):
-            continue
+        metadata = item.get("metadata")
+        if not isinstance(metadata, dict):
+            metadata = {}
 
-        try:
-            confidence = max(0.0, min(1.0, float(item.get("confidence", 0.0))))
-        except (TypeError, ValueError):
-            confidence = 0.0
+        def pick(key: str) -> Any:
+            value = item.get(key)
+            return metadata.get(key) if value is None else value
+
+        confidence_raw = pick("confidence")
+        if confidence_raw is None:
+            confidence_raw = pick("score")
 
         stamps.append(
             RecognizedStamp(
-                bbox=coords,
-                bbox_xywh=_xyxy_to_xywh(coords),
-                confidence=confidence,
-                stamp_id=_parse_uuid(item.get("stamp_id")),
-                name=item.get("name"),
-                price=item.get("price"),
-                country=item.get("country"),
-                year=item.get("year"),
+                bbox=bbox,
+                bbox_xywh=_xyxy_to_xywh(bbox),
+                confidence=_parse_confidence(confidence_raw),
+                stamp_id=_parse_uuid(pick("stamp_id")),
+                name=_clean_text(pick("name"), 255),
+                price=_parse_price(pick("price")),
+                country=_clean_text(pick("country"), 100),
+                year=_parse_year(pick("year")),
             )
         )
 
     return stamps
+
+
+async def process_image(image_path: str) -> list[RecognizedStamp]:
+    """Run detection off the event loop and normalise its output."""
+    raw_detections = await asyncio.to_thread(detect_stamps, image_path)
+    return normalize_detections(raw_detections)

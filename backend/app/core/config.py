@@ -20,7 +20,15 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
     # hCaptcha
+    HCAPTCHA_ENABLED: bool = False
     HCAPTCHA_SECRET_KEY: str = "0x0000000000000000000000000000000000000000"
+    HCAPTCHA_VERIFY_URL: str = "https://api.hcaptcha.com/siteverify"
+    HCAPTCHA_TIMEOUT_SECONDS: float = 5.0
+
+    # CSRF (double-submit cookie)
+    CSRF_COOKIE_NAME: str = "csrf_token"
+    CSRF_HEADER_NAME: str = "X-CSRF-Token"
+    CSRF_COOKIE_SECURE: bool = False
 
     # ИИ и загрузка файлов
     YOLO_WEIGHTS: str = ""
