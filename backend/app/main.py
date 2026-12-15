@@ -8,6 +8,9 @@ from app.core.config import settings
 from app.core.csrf import CSRFMiddleware
 from app.core.exceptions import register_exception_handlers
 from app.db.session import engine
+from app.utils.logger import setup_logging
+
+setup_logging()
 
 app = FastAPI(
     title="PhilatelistAI API",
