@@ -76,7 +76,7 @@ class Stamp(Base):
     name = Column(String(255), nullable=False, index=True)
     country = Column(String(100), nullable=True)
     year = Column(Integer, nullable=True)
-    price = Column(Numeric(12, 2), nullable=True)
+    price = Column(Numeric(12, 2), nullable=True, index=True)
     url = Column(String(1024), nullable=True)  # Ссылка на картинку
     created_at = Column(
         DateTime(timezone=True),
