@@ -38,10 +38,10 @@ export const UploadPage = () => {
            : [{
              bbox: [0, 0, 0, 0],
              confidence: 0.9,
-             stamp_id: "000000000000",
+             stamp_id: "847a28a4-f873-4869-a352-23a81ae803c7",
              name: 'Тестовая марка',
              country: 'СССР',
-             year: 1975,
+             year: 1978,
              price: 350,
            }];
 
