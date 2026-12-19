@@ -48,60 +48,6 @@
   flex-grow: 1; /* Форма занимает всё свободное место */
 }
 
-/* Кнопка Войти/Зарегистрироваться в стиле главной страницы */
-.submitButton {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  margin-top: auto; /* Прижимаем кнопку к низу карточки */
-
-  background-color: var(--btn-base) !important;
-  color: var(--text-inverse) !important;
-  font-size: 20px !important; /* Чуть больше, чем на главной, чтобы соответствовало масштабу формы */
-  padding: 16px 48px !important;
-  border-radius: 40px !important;
-  border: none !important;
-  box-shadow: var(--btn-shadow) !important;
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
-}
-
-/* Слой с текстурой */
-.submitButton::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-image: url('/src/shared/assets/images/button-texture.png');
-  background-size: cover;
-  background-position: center;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.2s ease-in-out;
-}
-
-/* При наведении */
-.submitButton:hover {
-  background-color: transparent !important;
-  color: var(--on-texture) !important;
-  box-shadow: var(--btn-shadow) !important;
-}
-
-.submitButton:hover::before {
-  opacity: 1;
-}
-
-/* При нажатии */
-.submitButton:active {
-  color: var(--on-texture) !important;
-  font-weight: 800 !important;
-  transform: translateY(4px);
-  box-shadow: var(--btn-shadow-inner) !important;
-}
-
-.submitButton:active::before {
-  opacity: 0.2;
-}
-
 .links {
   margin-top: 24px;
   text-align: center;

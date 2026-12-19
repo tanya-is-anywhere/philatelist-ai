@@ -39,3 +39,8 @@
   width: 100%;
   max-width: 300px;
 }
+
+.error {
+  color: var(--error);
+  text-align: center;
+}

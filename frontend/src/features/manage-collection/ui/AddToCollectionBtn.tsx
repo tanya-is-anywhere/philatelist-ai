@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { addToCollection } from '../api/collectionApi';
 import { getErrorMessage } from '../../../shared/lib';
+import { Button } from '../../../shared/ui';
 import styles from './AddToCollectionBtn.module.css';
 
 interface AddToCollectionBtnProps {
@@ -44,13 +45,13 @@ export const AddToCollectionBtn = ({ stampId, onAdded, className }: AddToCollect
 
   return (
     <div className={styles.wrapper}>
-      <button
-        onClick={handleClick}
-        disabled={!stampId || isLoading || isAdded}
-        className={`${styles.button} ${isAdded ? styles.added : ''} ${className || ''}`}
-      >
-        {isAdded ? '✓ В коллекции' : isLoading ? 'Добавляем...' : 'В коллекцию'}
-      </button>
+      <Button
+          onClick={handleClick}
+          disabled={!stampId || isLoading || isAdded}
+          className={isAdded ? styles.added : ''}
+        >
+          {isAdded ? '✓ В коллекции' : isLoading ? 'Добавляем...' : 'В коллекцию'}
+      </Button>
       {error && <p className={styles.error}>{error}</p>}
     </div>
   );

@@ -79,19 +79,9 @@
 
 /* Обновленный класс кнопки */
 .customButton {
-  position: relative; /* Важно для позиционирования слоя текстуры */
-  overflow: hidden;   /* Чтобы текстура не вылезала за края */
-
-  background-color: var(--btn-base) !important;
-  color: var(--text-inverse) !important;
   font-size: 18px !important;
   padding: 12px 48px !important;
   border-radius: 40px !important;
-  border: none !important;
-  box-shadow: var(--btn-shadow) !important;
-
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
 }
 
 /* Создаем слой с текстурой, который изначально невидим */

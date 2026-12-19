@@ -4,6 +4,7 @@ import { isAxiosError } from 'axios';
 import { Input, Button } from '../../../shared/ui';
 import { authApi } from '../api/authApi';
 import { useAuthStore } from '../../../entities/user';
+import styles from './RegisterForm.module.css';
 
 export const RegisterForm = () => {
   const [email, setEmail] = useState('');
@@ -80,7 +81,7 @@ export const RegisterForm = () => {
         required
       />
 
-      {error && <span style={{ color: '#E05A4E', fontSize: '14px', textAlign: 'center' }}>{error}</span>}
+      {error && <span className={styles.error}>{error}</span>}
 
       <Button type="submit" isLoading={isLoading}>
         Создать аккаунт

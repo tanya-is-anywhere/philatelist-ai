@@ -4,28 +4,10 @@
   gap: 6px;
 }
 
-.button {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--text-inverse);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.button:hover:not(:disabled) {
-  background: var(--accent-hover);
-}
-
-.button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 .added {
-  background: var(--success);
+  background-color: var(--success) !important;
+  background-image: none !important;
+  color: var(--text-inverse) !important;
 }
 
 .error {

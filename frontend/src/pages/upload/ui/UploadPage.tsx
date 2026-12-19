@@ -61,7 +61,7 @@ export const UploadPage = () => {
       <p className={styles.subheading}>Наш ИИ найдет и оценит каждую марку</p>
       <div className={styles.content}>
         <Dropzone onFileSelect={(f) => { setSelectedFile(f); }} isLoading={isLoading} />
-        {error && <p style={{ color: '#E05A4E', textAlign: 'center' }}>{error}</p>}
+        {error && <p className={styles.error}>{error}</p>}
         {selectedFile && (
           <div className={styles.actions}>
             <Button onClick={handleRecognize} isLoading={isLoading} className={styles.recognizeBtn}>

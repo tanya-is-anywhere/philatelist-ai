@@ -63,10 +63,4 @@
 
 .logoutBtn {
   width: 100%;
-  border-color: var(--error) !important;
-  color: var(--error) !important;
-}
-
-.logoutBtn:hover {
-  background-color: color-mix(in srgb, var(--error) 10%, transparent) !important;
 }

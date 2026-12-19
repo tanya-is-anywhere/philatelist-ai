@@ -29,7 +29,7 @@ export const ProfilePage = () => {
           <p><strong>Тариф:</strong> Базовый (MVP)</p>
         </div>
 
-        <Button variant="secondary" onClick={handleLogout} className={styles.logoutBtn}>
+        <Button onClick={handleLogout} className={styles.logoutBtn}>
           Выйти из аккаунта
         </Button>
       </div>

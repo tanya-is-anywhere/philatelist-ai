@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { removeFromCollection } from '../api/collectionApi';
 import { getErrorMessage } from '../../../shared/lib';
+import { Button } from '../../../shared/ui';
 import styles from './RemoveFromCollectionBtn.module.css';
 
 interface RemoveFromCollectionBtnProps {
@@ -29,9 +30,9 @@ export const RemoveFromCollectionBtn = ({ collectionId, onRemoved }: RemoveFromC
 
   return (
     <div>
-      <button onClick={handleClick} disabled={isLoading} className={styles.button}>
+      <Button isLoading={isLoading} onClick={handleClick}>
         {isLoading ? 'Удаляем...' : 'Убрать из коллекции'}
-      </button>
+      </Button>
       {error && <p className={styles.error}>{error}</p>}
     </div>
   );

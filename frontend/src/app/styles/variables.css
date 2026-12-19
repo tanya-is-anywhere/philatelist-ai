@@ -56,6 +56,11 @@
   --bg-button-texture: url('../../assets/textures/lightTheme/button-texture.png');
 
   --logo-color: #F54021;
+
+  /* --- Кнопка secondary --- */
+  --secondary-bg: #F54021;        /* ярко-красная, как логотип */
+  --secondary-bg-hover: #D93518;  /* чуть темнее при наведении */
+  --secondary-text: #FFFFFF;      /* белый текст на красном */
 }
 
 [data-theme="dark"] {
@@ -109,6 +114,11 @@
   --bg-button-texture: url('../../assets/textures/darkTheme/dark-button-texture.png');
 
   --logo-color: #FFFFFF;
+
+  /* --- Кнопка secondary --- */
+  --secondary-bg: #FAFAF7;        /* белая, почти как основной текст темы */
+  --secondary-bg-hover: #E0E0DB;  /* чуть темнее при наведении */
+  --secondary-text: #1A1A1F;      /* чёрный текст на белом */
 }
 
 body {

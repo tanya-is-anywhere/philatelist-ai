@@ -4,6 +4,7 @@ import { isAxiosError } from 'axios';
 import { Input, Button } from '../../../shared/ui';
 import { authApi } from '../api/authApi';
 import { useAuthStore } from '../../../entities/user';
+import styles from './LoginForm.module.css';
 
 export const LoginForm = () => {
   const [email, setEmail] = useState('');
@@ -59,7 +60,7 @@ export const LoginForm = () => {
         onChange={(e) => setPassword(e.target.value)}
         required
       />
-      {error && <span style={{ color: 'red', fontSize: '14px' }}>{error}</span>}
+      {error && <span className={styles.error}>{error}</span>}
 
       <Button type="submit" isLoading={isLoading}>
         Войти

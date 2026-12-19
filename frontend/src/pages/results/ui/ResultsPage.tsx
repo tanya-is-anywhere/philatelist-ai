@@ -12,9 +12,9 @@ export const ResultsPage = () => {
 
   if (!imageUrl) {
     return (
-      <div className={styles.page} style={{ textAlign: 'center', marginTop: '100px' }}>
+      <div className={`${styles.page} ${styles.empty}`}>
         <h2>Нет данных для отображения</h2>
-        <Button onClick={() => navigate('/upload')} style={{ margin: '20px auto' }}>
+        <Button onClick={() => navigate('/upload')} className={styles.actionBtn}>
           Перейти к загрузке
         </Button>
       </div>
@@ -23,12 +23,12 @@ export const ResultsPage = () => {
 
   if (stamps.length === 0) {
     return (
-      <div className={styles.page} style={{ textAlign: 'center', marginTop: '100px' }}>
+      <div className={`${styles.page} ${styles.empty}`}>
         <h2>Марки не найдены</h2>
-        <p style={{ color: '#4A4A55', margin: '20px 0' }}>
+        <p className={styles.noResults}>
           Попробуйте загрузить более четкое фото.
         </p>
-        <Button onClick={() => navigate('/upload')} style={{ margin: '0 auto' }}>
+        <Button onClick={() => navigate('/upload')} className={styles.actionBtn}>
           Попробовать снова
         </Button>
       </div>

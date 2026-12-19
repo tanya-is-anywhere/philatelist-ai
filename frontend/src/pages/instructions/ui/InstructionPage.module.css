@@ -61,6 +61,4 @@
 .startBtn {
   padding: 16px 48px !important;
   font-size: 18px !important;
-  background-color: var(--accent) !important;
-  color: var(--on-brand) !important;
 }
