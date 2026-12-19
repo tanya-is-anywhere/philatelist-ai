@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../../entities/user';
-import { Icon } from '../../../shared/ui';
+import { Icon, Button } from '../../../shared/ui';
 import styles from './Header.module.css';
 
 export const Header = () => {
@@ -56,9 +56,9 @@ export const Header = () => {
             <span className={styles.userEmail} onClick={() => navigate('/profile')}>
               {user.email}
             </span>
-            <button className={styles.logoutBtn} onClick={handleLogout}>
+            <Button className={styles.logoutBtn} onClick={handleLogout}>
               Выйти
-            </button>
+            </Button>
           </div>
         )}
       </div>

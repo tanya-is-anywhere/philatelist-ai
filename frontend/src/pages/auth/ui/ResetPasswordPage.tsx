@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { authApi } from '../../../features/auth';
+import { Button, Input } from '../../../shared/ui';
 import styles from './ResetPasswordPage.module.css';
 
 export const ResetPasswordPage = () => {
@@ -68,26 +69,25 @@ export const ResetPasswordPage = () => {
           </p>
         ) : (
           <form className={styles.form} onSubmit={handleSubmitNewPassword}>
-            <input
+            <Input
               type="password"
               placeholder="Новый пароль"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className={styles.input}
               required
             />
-            <input
+            <Input
               type="password"
               placeholder="Повторите пароль"
+              isPassword
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              className={styles.input}
               required
             />
             {error && <p className={styles.error}>{error}</p>}
-            <button type="submit" className={styles.submit} disabled={loading}>
+            <Button type="submit" isLoading={loading}>
               {loading ? 'Сохраняем...' : 'Сохранить пароль'}
-            </button>
+            </Button>
           </form>
         )}
       </div>
@@ -108,18 +108,17 @@ export const ResetPasswordPage = () => {
           <p className={styles.hint}>
             Укажи email — пришлём ссылку для создания нового пароля.
           </p>
-          <input
+          <Input
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className={styles.input}
             required
           />
           {error && <p className={styles.error}>{error}</p>}
-          <button type="submit" className={styles.submit} disabled={loading}>
+          <Button type="submit" isLoading={loading}>
             {loading ? 'Отправляем...' : 'Отправить ссылку'}
-          </button>
+          </Button>
         </form>
       )}
     </div>
