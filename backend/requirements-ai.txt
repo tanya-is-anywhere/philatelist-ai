@@ -1,0 +1,8 @@
+# Install backend/requirements.txt first. CPU-only PyTorch is enough for inference.
+# For CUDA, install the matching official torch/torchvision wheels instead.
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.3.253
+transformers==4.57.3
+numpy==1.26.4
+opencv-python==4.10.0.84

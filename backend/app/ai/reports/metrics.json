@@ -1,0 +1,35 @@
+{
+  "validation_images": 11,
+  "validation_boxes": 110,
+  "training_images": 42,
+  "training_boxes": 517,
+  "epochs": 50,
+  "seed": 42,
+  "device": "cpu",
+  "model": "YOLOv8n",
+  "imgsz": 640,
+  "metrics": {
+    "metrics/precision(B)": 0.9772974421646,
+    "metrics/recall(B)": 0.9181818181818182,
+    "metrics/mAP50(B)": 0.9594166062048785,
+    "metrics/mAP50-95(B)": 0.9368039228483435,
+    "fitness": 0.9368039228483435
+  },
+  "weights_sha256": "dc87811e62fd0f97760a9b9bf58c9ccf624c869933f1e59ed521d3a833db470f",
+  "weights_bytes": 6248675,
+  "versions": {
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "ultralytics": "8.3.253",
+    "transformers": "4.57.3",
+    "numpy": "1.26.4",
+    "opencv-python": "4.10.0.84",
+    "Pillow": "10.2.0"
+  },
+  "baseline_objects": 0,
+  "example_detection_counts": {
+    "rus_45.jpg": 12,
+    "ger_2.jpg": 17,
+    "chi_5.jpg": 11
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "purpose": "HTTP + real YOLO + real DINOv2 + real PgVector smoke test only",
+  "catalogue": "One synthetic fixture generated from the first ground-truth crop of this same photo. Not catalogue accuracy.",
+  "http_status": 200,
+  "input_image": "rus_45.jpg",
+  "embedding_dimensions": 384,
+  "detections": 12,
+  "matched_fixture_detections": 12
+}

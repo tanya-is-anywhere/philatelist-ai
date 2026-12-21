@@ -143,3 +143,7 @@ docker-compose.override.yml
 coverage/
 *.bak
 /frontend/.env.development
+
+# Reproducible ML training outputs (publish reviewed weights separately)
+runs/
+backend/runs/

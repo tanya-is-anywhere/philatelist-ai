@@ -10,12 +10,14 @@ detector output.
 from __future__ import annotations
 
 import asyncio
+import logging
 import math
 import re
 import uuid
 from typing import Any
 
 from app.ai.detector import detect_stamps
+from app.core.config import settings
 from app.db.schemas import RecognizedStamp
 
 _PAYLOAD_KEYS = ("stamps", "detections", "results", "items")
@@ -173,4 +175,25 @@ def normalize_detections(raw: Any) -> list[RecognizedStamp]:
 async def process_image(image_path: str) -> list[RecognizedStamp]:
     """Run detection off the event loop and normalise its output."""
     raw_detections = await asyncio.to_thread(detect_stamps, image_path)
+    if settings.AI_CATALOG_ENABLED and raw_detections:
+
+        def enrich():
+            from app.ai.pipeline import enrich_detections
+            from app.db.session import SessionLocal
+
+            with SessionLocal() as db:
+                return enrich_detections(
+                    image_path,
+                    raw_detections,
+                    db,
+                    min_similarity=settings.AI_MIN_SIMILARITY,
+                )
+
+        try:
+            raw_detections = await asyncio.to_thread(enrich)
+        except Exception:
+            # Keep detection usable if catalogue/model/migration is unavailable.
+            logging.getLogger(__name__).exception(
+                "Catalogue enrichment failed; returning detection boxes"
+            )
     return normalize_detections(raw_detections)
