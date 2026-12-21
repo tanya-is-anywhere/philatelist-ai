@@ -3,7 +3,10 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
 
+from app.db.base import Base
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
+    JSON,
     Boolean,
     Column,
     DateTime,
@@ -15,9 +18,7 @@ from sqlalchemy import (
     Uuid,
     func,
 )
-from sqlalchemy.orm import relationship
-
-from app.db.base import Base
+from sqlalchemy.orm import deferred, relationship
 
 
 def _utcnow() -> datetime:
@@ -78,6 +79,10 @@ class Stamp(Base):
     year = Column(Integer, nullable=True)
     price = Column(Numeric(12, 2), nullable=True, index=True)
     url = Column(String(1024), nullable=True)  # Ссылка на картинку
+    # Deferred: catalogue/auth queries remain usable before the optional AI migration.
+    embedding = deferred(
+        Column(Vector(384).with_variant(JSON(), "sqlite"), nullable=True)
+    )
     created_at = Column(
         DateTime(timezone=True),
         nullable=False,

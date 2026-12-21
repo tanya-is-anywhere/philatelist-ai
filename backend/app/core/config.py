@@ -32,6 +32,9 @@ class Settings(BaseSettings):
 
     # ИИ и загрузка файлов
     YOLO_WEIGHTS: str = ""
+    # Explicit opt-in after migration + catalogue embeddings have been prepared.
+    AI_CATALOG_ENABLED: bool = False
+    AI_MIN_SIMILARITY: float = 0.8
     UPLOAD_DIR: str = str(BASE_DIR / "uploads")
 
     # Автоматически собираем URL для подключения к БД

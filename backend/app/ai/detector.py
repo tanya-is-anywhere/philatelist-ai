@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
+from threading import RLock
 from typing import Any
 
 from app.core.config import settings
@@ -18,6 +19,7 @@ from app.core.config import settings
 logger = logging.getLogger(__name__)
 
 _model: Any | None = None
+_model_lock = RLock()
 
 
 def _resolve_weights_path() -> Path | None:
@@ -31,7 +33,7 @@ def _resolve_weights_path() -> Path | None:
     return path if path.exists() else None
 
 
-def _get_model() -> Any | None:
+def _load_model() -> Any | None:
     global _model
 
     weights = _resolve_weights_path()
@@ -52,6 +54,11 @@ def _get_model() -> Any | None:
     return _model
 
 
+def _get_model() -> Any | None:
+    with _model_lock:
+        return _load_model()
+
+
 def detect_stamps(image_path: str) -> list[dict[str, Any]]:
     """Detect stamps on an image and return normalised dictionaries.
 
@@ -61,7 +68,9 @@ def detect_stamps(image_path: str) -> list[dict[str, Any]]:
     if model is None:
         return []
 
-    results = model(image_path)
+    # Ultralytics keeps mutable predictor state; serialize concurrent requests.
+    with _model_lock:
+        results = model(image_path)
     detections: list[dict[str, Any]] = []
 
     for result in results:
@@ -93,3 +102,8 @@ def detect_stamps(image_path: str) -> list[dict[str, Any]]:
             detections.append(item)
 
     return detections
+
+
+def predict(image_path: str) -> list[dict[str, Any]]:
+    """Week-one compatibility alias for the backend wrapper."""
+    return detect_stamps(image_path)
