@@ -13,6 +13,7 @@ interface ResultsPanelProps {
 
 export const ResultsPanel = ({ imageUrl, stamps }: ResultsPanelProps) => {
   const [selected, setSelected] = useState<number | null>(null);
+  const hasPrices = stamps.some((stamp) => stamp.price != null);
   const totalPrice = stamps.reduce((sum, stamp) => sum + (stamp.price ?? 0), 0);
 
   return (
@@ -31,7 +32,7 @@ export const ResultsPanel = ({ imageUrl, stamps }: ResultsPanelProps) => {
           <h2>Найдено марок: {stamps.length}</h2>
           <div className={styles.total}>
             <span>Общая стоимость:</span>
-            <strong>{formatPrice(totalPrice)}</strong>
+            <strong>{hasPrices ? formatPrice(totalPrice) : '—'}</strong>
           </div>
         </div>
 

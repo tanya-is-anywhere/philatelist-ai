@@ -1,4 +1,7 @@
-import { axiosInstance } from '../../../shared/api/axiosInstance';
+import { axiosInstance, API_URL } from '../../../shared/api/axiosInstance';
+
+export const getFullImageUrl = (url: string): string =>
+  url.startsWith('http') ? url : `${API_URL}${url}`;
 
 /** Одна марка в ответе распознавания — зеркалит RecognizedStamp бэкенда */
 export interface RecognizedStamp {
