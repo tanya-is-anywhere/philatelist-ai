@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { type RecognizedStamp, bboxToPercentRect } from '../../../features/recognize';
+import { type RecognizedStamp, bboxToPercentRect, getFullImageUrl } from '../../../features/recognize';
 import styles from './ImageWithBboxes.module.css';
 
 interface ImageWithBboxesProps {
@@ -15,7 +15,7 @@ export const ImageWithBboxes = ({ imageUrl, stamps, selected, onSelect }: ImageW
   return (
     <div className={styles.container}>
       <img
-        src={imageUrl}
+        src={getFullImageUrl(imageUrl)}
         alt="Загруженное фото"
         className={styles.image}
         onLoad={(e) => {

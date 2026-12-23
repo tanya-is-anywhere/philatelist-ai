@@ -1,0 +1,1 @@
+export { default as InstructionPage } from './ui/InstructionPage';
