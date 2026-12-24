@@ -23,14 +23,8 @@ export const LoginForm = () => {
     try {
       const tokens = await authApi.login(email, password);
 
-      // Бэкенд на /login возвращает только токены (TokenResponse),
-      // без объекта user. Пока id не приходит — кладём email,
-      // который у нас уже есть из формы.
-      // TODO: попросить Викторию вернуть user в ответе /login
-      const user = { id: 'temp-id', email: email };
-
-      // Передаём наш объект user, а не несуществующий data.user
-      setAuth(user, tokens.access_token, tokens.refresh_token);
+      // Бэкенд возвращает пару токенов и объект user (Вариант A контракта /login).
+      setAuth(tokens.user, tokens.access_token, tokens.refresh_token);
 
       navigate('/upload');
     } catch (err: unknown) {

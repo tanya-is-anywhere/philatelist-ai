@@ -9,8 +9,7 @@ export const useAuth = () => {
   const login = useCallback(
     async (email: string, password: string) => {
       const tokens = await authApi.login(email, password);
-      // ID уточним позже через /users/me — Viktorija возвращает user в /login (TODO)
-      setAuth({ id: 'temp-id', email }, tokens.access_token, tokens.refresh_token);
+      setAuth(tokens.user, tokens.access_token, tokens.refresh_token);
     },
     [setAuth],
   );

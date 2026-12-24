@@ -24,7 +24,7 @@ from app.core.security import (
     verify_password,
 )
 from app.db.models import RefreshSession, User
-from app.db.schemas import TokenResponse, UserCreate, UserLogin
+from app.db.schemas import TokenResponse, UserCreate, UserLogin, UserResponse
 from app.services import captcha_service
 
 
@@ -47,7 +47,11 @@ def _issue_tokens(db: Session, user: User) -> TokenResponse:
     db.add(session)
     db.commit()
 
-    return TokenResponse(access_token=access_token, refresh_token=refresh_token)
+    return TokenResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        user=UserResponse.model_validate(user),
+    )
 
 
 def register_user(db: Session, payload: UserCreate) -> User:
@@ -134,3 +138,18 @@ def rotate_refresh_token(db: Session, refresh_token: str) -> TokenResponse:
     db.commit()
 
     return _issue_tokens(db, user)
+
+
+def logout_user(db: Session, refresh_token: str) -> dict[str, bool]:
+    """Revoke the refresh session associated with the given token."""
+    session = db.scalar(
+        select(RefreshSession).where(
+            RefreshSession.token_hash == hash_token(refresh_token)
+        )
+    )
+    if session is not None and not session.revoked:
+        session.revoked = True
+        db.commit()
+    # Always succeed so clients can complete local logout even if the token
+    # is already revoked, expired or unknown.
+    return {"logged_out": True}

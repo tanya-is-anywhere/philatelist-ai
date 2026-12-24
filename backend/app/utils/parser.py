@@ -34,7 +34,16 @@ def parse_stamp_file(file_path: Path) -> dict:
     for line in text.splitlines():
         line = line.strip()
         if line.startswith("Цена чистой марки в рублях:"):
-            raw = line.split(":", 1)[1].strip().replace(",", ".")
+            # Prices may contain regular, non-breaking and narrow non-breaking
+            # spaces as thousands separators (e.g. "1 250,50" or "1\u00a0250,50").
+            raw = (
+                line.split(":", 1)[1]
+                .strip()
+                .replace("\u00a0", "")
+                .replace("\u202f", "")
+                .replace(" ", "")
+                .replace(",", ".")
+            )
             try:
                 price = float(raw)
             except ValueError:

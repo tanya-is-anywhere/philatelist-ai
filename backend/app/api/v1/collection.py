@@ -2,16 +2,18 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, Depends, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
-from app.core.exceptions import ConflictError, NotFoundError
-from app.core.exceptions import ConflictError, NotFoundError
-from app.db.models import Collection, Stamp, User
-from app.db.schemas import CollectionCreate, CollectionResponse
+from app.db.models import Collection, User
+from app.db.schemas import (
+    CollectionCreate,
+    CollectionListResponse,
+    CollectionResponse,
+)
 from app.db.session import get_db
+from app.services import collection_service
 
 router = APIRouter(prefix="/collection", tags=["collection"])
 
@@ -23,38 +25,20 @@ def add_to_collection(
     current_user: User = Depends(get_current_user),
 ) -> Collection:
     """Save a catalogue stamp into the current user's collection."""
-    stamp = db.get(Stamp, payload.stamp_id)
-    if stamp is None:
-        raise NotFoundError("Stamp not found")
-
-    existing = db.scalar(
-        select(Collection).where(
-            Collection.user_id == current_user.id,
-            Collection.stamp_id == payload.stamp_id,
-        )
-    )
-    if existing is not None:
-        raise ConflictError("Stamp is already in your collection")
-
-    item = Collection(user_id=current_user.id, stamp_id=payload.stamp_id)
-    db.add(item)
-    db.commit()
-    db.refresh(item)
-    return item
+    return collection_service.add_to_collection(db, current_user, payload)
 
 
-@router.get("", response_model=list[CollectionResponse])
+@router.get("", response_model=CollectionListResponse)
 def get_collection(
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    sort: str = Query("-added_at"),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
-) -> list[Collection]:
-    """Return all stamps saved by the current user."""
-    return list(
-        db.scalars(
-            select(Collection)
-            .where(Collection.user_id == current_user.id)
-            .order_by(Collection.added_at.desc())
-        )
+) -> CollectionListResponse:
+    """Return a sorted, paginated page of stamps saved by the current user."""
+    return collection_service.get_collection(
+        db, current_user, limit=limit, offset=offset, sort=sort
     )
 
 
@@ -65,15 +49,4 @@ def delete_from_collection(
     current_user: User = Depends(get_current_user),
 ) -> dict[str, bool]:
     """Remove one stamp from the current user's collection."""
-    item = db.scalar(
-        select(Collection).where(
-            Collection.id == collection_id,
-            Collection.user_id == current_user.id,
-        )
-    )
-    if item is None:
-        raise NotFoundError("Collection item not found")
-
-    db.delete(item)
-    db.commit()
-    return {"deleted": True}
+    return collection_service.delete_from_collection(db, current_user, collection_id)
