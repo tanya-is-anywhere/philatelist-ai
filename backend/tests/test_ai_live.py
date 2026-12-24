@@ -73,9 +73,19 @@ def test_real_models_postgres_and_recognize(monkeypatch, tmp_path):
     monkeypatch.setattr(settings, "UPLOAD_DIR", str(tmp_path / "uploads"))
     monkeypatch.setattr(detector, "_model", None)
     with TestClient(app) as client:
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": "live_smoke@example.com", "password": "StrongPassword123"},
+        )
+        token = client.post(
+            "/api/v1/auth/login",
+            json={"email": "live_smoke@example.com", "password": "StrongPassword123"},
+        ).json()["access_token"]
         with image_path.open("rb") as source:
             response = client.post(
-                "/recognize", files={"file": (image_path.name, source, "image/jpeg")}
+                "/recognize",
+                files={"file": (image_path.name, source, "image/jpeg")},
+                headers={"Authorization": f"Bearer {token}"},
             )
     assert response.status_code == 200
     result = response.json()

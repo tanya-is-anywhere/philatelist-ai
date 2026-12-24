@@ -11,6 +11,7 @@ export interface TokenResponse {
   access_token: string;
   refresh_token: string;
   token_type: string;
+  user: UserResponse;
 }
 
 export const authApi = {
@@ -23,7 +24,7 @@ export const authApi = {
     return data;
   },
 
-  // Бэкенд отвечает TokenResponse: пара токенов, без объекта user
+  // Бэкенд отвечает TokenResponse: пара токенов и объект user
   login: async (email: string, password: string): Promise<TokenResponse> => {
     const { data } = await axiosInstance.post<TokenResponse>('/api/v1/auth/login', {
       email,
@@ -43,8 +44,11 @@ export const authApi = {
     return data;
   },
 
-  // TODO(CONFIRM): эндпоинты сброса пароля на бэкенде ещё не написаны.
-  // Контракт — типовой: запрос письма со ссылкой + подтверждение токеном.
+  // Отзывает текущую refresh-сессию на бэкенде и чистит CSRF-cookie
+  logout: async (refreshToken: string): Promise<void> => {
+    await axiosInstance.post('/api/v1/auth/logout', { refresh_token: refreshToken });
+  },
+
   requestPasswordReset: async (email: string): Promise<void> => {
     await axiosInstance.post('/api/v1/auth/password-reset', { email });
   },
@@ -55,5 +59,4 @@ export const authApi = {
       new_password: newPassword,
     });
   },
-
 };

@@ -18,10 +18,31 @@ export interface CollectionItem {
   stamp: StampSummary;
 }
 
-/** GET /api/v1/collection — вся коллекция текущего пользователя */
+/** Пагинированный ответ GET /api/v1/collection (CollectionListResponse) */
+export interface CollectionListResponse {
+  items: CollectionItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+/**
+ * GET /api/v1/collection — вся коллекция текущего пользователя.
+ * Бэкенд возвращает страницы {items, total, limit, offset}; собираем все страницы.
+ */
 export const getCollection = async (): Promise<CollectionItem[]> => {
-  const response = await axiosInstance.get<CollectionItem[]>('/api/v1/collection');
-  return response.data;
+  const limit = 100;
+  let offset = 0;
+  const items: CollectionItem[] = [];
+  for (;;) {
+    const { data } = await axiosInstance.get<CollectionListResponse>('/api/v1/collection', {
+      params: { limit, offset, sort: '-added_at' },
+    });
+    items.push(...data.items);
+    offset += data.items.length;
+    if (!data.items.length || offset >= data.total) break;
+  }
+  return items;
 };
 
 /**
