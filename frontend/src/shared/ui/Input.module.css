@@ -76,3 +76,34 @@
   font-size: 16px;
   font-family: 'Inter', sans-serif;
 }
+
+.compact {
+  margin-bottom: 0;
+}
+
+.compact .input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 0 16px 0 16px;
+  font-size: 15px;
+}
+
+/* Иконка слева внутри поля */
+.withIcon {
+  position: relative;
+}
+
+.iconLeft {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  pointer-events: none; /* клики проходят мимо иконки, прямо в поле */
+}
+
+.inputWithIcon {
+  padding-left: 42px !important; /* перекрывает padding компактного и обычного режима */
+}

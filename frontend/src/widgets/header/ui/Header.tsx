@@ -46,6 +46,14 @@ export const Header = () => {
             </button>
 
             <button
+              onClick={() => navigate('/catalog')}
+              className={styles.iconBtn}
+              title="Каталог марок"
+            >
+              <Icon name="stamp" size={20} />
+            </button>
+
+            <button
               onClick={() => navigate('/collection')}
               className={styles.iconBtn}
               title="Моя коллекция"
