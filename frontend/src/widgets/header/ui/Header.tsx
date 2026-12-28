@@ -1,16 +1,24 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../../entities/user';
+import { authApi } from '../../../features/auth/api/authApi';
 import { Icon, Button } from '../../../shared/ui';
 import styles from './Header.module.css';
 
 export const Header = () => {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
+  const refreshToken = useAuthStore((state) => state.refreshToken);
   const logout = useAuthStore((state) => state.logout);
 
-  const handleLogout = () => {
-    // logout() чистит user, accessToken и refreshToken в сторе
-    // (persist сам удалит их и из localStorage)
+  const handleLogout = async () => {
+    // Отзываем refresh-сессию на бэкенде, затем logout() чистит стор и localStorage.
+    if (refreshToken) {
+      try {
+        await authApi.logout(refreshToken);
+      } catch {
+        // Локальный выход должен завершиться даже при сетевой ошибке.
+      }
+    }
     logout();
     navigate('/login');
   };

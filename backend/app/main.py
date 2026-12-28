@@ -25,7 +25,7 @@ register_exception_handlers(app)
 app.add_middleware(CSRFMiddleware)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=settings.CORS_ORIGINS_LIST,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -47,7 +47,10 @@ app.include_router(recognize.router, prefix="/api/v1", include_in_schema=False)
 app.include_router(collection.router)
 app.include_router(collection.router, prefix="/api/v1", include_in_schema=False)
 
-# Uploaded images are served back to the frontend for bbox overlays.
+# Решение по /uploads (План №17, задача 17): для MVP статика остаётся публичной,
+# так как имена файлов — случайные UUID, а фронт использует <img src="/uploads/...">
+# для рамок распознавания. Закрытие через Authorization сломало бы <img>; при
+# переходе в продакшн использовать подписанные URL или прокси-эндпоинт.
 settings.UPLOAD_PATH.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_PATH), name="uploads")
 

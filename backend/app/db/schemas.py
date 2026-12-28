@@ -32,17 +32,49 @@ class UserResponse(BaseModel):
 
 
 class TokenResponse(BaseModel):
-    """Access/refresh token pair returned after login or refresh."""
+    """Access/refresh token pair with the authenticated user (login contract)."""
 
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
+    user: UserResponse
 
 
 class RefreshRequest(BaseModel):
     """Payload for POST /refresh."""
 
     refresh_token: str
+
+
+class LogoutRequest(BaseModel):
+    """Payload for POST /logout."""
+
+    refresh_token: str
+
+
+class PasswordResetRequest(BaseModel):
+    """Payload for POST /password-reset."""
+
+    email: EmailStr
+
+
+class PasswordResetConfirm(BaseModel):
+    """Payload for POST /password-reset/confirm."""
+
+    token: str = Field(min_length=1)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+class PasswordResetResponse(BaseModel):
+    """Result of a password reset request.
+
+    ``reset_token`` / ``reset_url`` are returned only when SMTP is not configured
+    so the flow can be tested locally; production deployments should use SMTP.
+    """
+
+    message: str
+    reset_token: str | None = None
+    reset_url: str | None = None
 
 
 class RecognizedStamp(BaseModel):
@@ -110,3 +142,12 @@ class CollectionResponse(BaseModel):
     stamp_id: uuid.UUID
     added_at: datetime
     stamp: StampSummary
+
+
+class CollectionListResponse(BaseModel):
+    """One page of the current user's collection."""
+
+    items: list[CollectionResponse]
+    total: int
+    limit: int
+    offset: int

@@ -55,6 +55,11 @@ class ConflictError(AppError):
     default_detail = "Conflict"
 
 
+class RateLimitError(AppError):
+    status_code = status.HTTP_429_TOO_MANY_REQUESTS
+    default_detail = "Too many requests. Please try again later."
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Attach handlers so invalid input never leaks a traceback to clients."""
 
