@@ -32,7 +32,6 @@ export const router = createBrowserRouter([
       { path: 'profile', element: <ProfilePage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: 'instructions', element: <InstructionPage /> },
-      { path: 'instructions', element: <InstructionPage /> },
       { path: 'catalog', element: <CatalogPage /> },
     ],
   },

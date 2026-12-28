@@ -34,7 +34,7 @@ export const CatalogPage = () => {
     <div className={styles.page}>
       <h1>Каталог марок</h1>
 
-      <CatalogFilters onApply={(f) => setFilter(toQueryFilters(f))} />
+      <CatalogFilters onApply={(f) => setFilter(f)} />
 
       <div className={styles.sortRow}>
         <select value={sort} onChange={(e) => setSort(e.target.value as CatalogSort)}>
