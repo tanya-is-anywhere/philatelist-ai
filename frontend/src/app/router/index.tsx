@@ -9,7 +9,7 @@ import { SettingsPage } from '../../pages/settings/ui/SettingsPage';
 import { InstructionPage } from '../../pages/instructions/ui/InstructionPage';
 import { CollectionPage } from '../../pages/collection/ui/CollectionPage';
 import { ResetPasswordPage } from '../../pages/auth/ui/ResetPasswordPage';
-
+import { CatalogPage } from '../../pages/catalog';
 import { MainLayout } from '../../widgets/main-layout';
 
 export const router = createBrowserRouter([
@@ -32,6 +32,8 @@ export const router = createBrowserRouter([
       { path: 'profile', element: <ProfilePage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: 'instructions', element: <InstructionPage /> },
+      { path: 'instructions', element: <InstructionPage /> },
+      { path: 'catalog', element: <CatalogPage /> },
     ],
   },
 ]);

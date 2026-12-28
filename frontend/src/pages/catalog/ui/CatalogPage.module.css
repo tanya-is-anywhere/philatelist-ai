@@ -1,0 +1,75 @@
+.page {
+  padding: 24px;
+}
+
+.total {
+  margin: 12px 0;
+}
+
+.sortRow {
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow);
+}
+
+.cardTitle {
+  font-size: 16px;
+  margin: 8px 0 4px;
+}
+
+.cardMeta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cardPrice {
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.stampImage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.stampPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: var(--placeholder-bg, #eee);
+  color: var(--placeholder-fg, #888);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.error {
+  color: var(--error, #c0392b);
+}
+
+.empty {
+  color: var(--text-muted, #888);
+}
